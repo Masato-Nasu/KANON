@@ -1,5 +1,6 @@
 package jp.masatolab.kanon;
 
+import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -7,6 +8,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
@@ -182,6 +184,9 @@ public class CaptureService extends Service {
                     AudioFormat.ENCODING_PCM_16BIT);
             int bufferBytes = Math.max(minBuffer * 2, SAMPLE_RATE / 2);
 
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                throw new SecurityException("Audio capture permission was not granted");
+            }
             audioRecord = new AudioRecord.Builder()
                     .setAudioFormat(format)
                     .setBufferSizeInBytes(bufferBytes)
