@@ -442,12 +442,12 @@ public class CaptureService extends Service {
         conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
 
         JSONObject payload = new JSONObject();
-        payload.put("model", "gpt-5-nano");
+        payload.put("model", "gpt-6-luna");
         payload.put("instructions", "Translate the user's English into natural concise Japanese. Preserve names, numbers, tone, and nuance. Return only the Japanese translation. Do not add labels, explanations, or quotation marks.");
         payload.put("input", input);
         payload.put("max_output_tokens", 500);
         payload.put("store", false);
-        payload.put("reasoning", new JSONObject().put("effort", "minimal"));
+        payload.put("reasoning", new JSONObject().put("effort", "none"));
         payload.put("text", new JSONObject().put("verbosity", "low"));
 
         byte[] requestBytes = payload.toString().getBytes(StandardCharsets.UTF_8);
